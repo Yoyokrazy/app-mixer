@@ -33,7 +33,7 @@ On first launch:
 - **System Audio Recording:** allow it when asked; App Mixer can't change volumes without it. It's under System Settings → Privacy & Security → Screen & System Audio Recording. If it's on but volumes still don't change, run `tccutil reset AudioCapture com.yoyokrazy.AppMixer` and relaunch.
 - **Asked again after upgrading?** Release builds are ad-hoc signed, so macOS sees each version as a new app. To keep the permission, sign each install with your own certificate before opening it: `codesign --force --sign "<identity>" /Applications/AppMixer.app` (list yours with `security find-identity -v -p codesigning`; a self-signed Code Signing certificate from Keychain Access works).
 
-To start at login, add App Mixer in System Settings → General → Login Items.
+To start at login, turn on **Launch at login** from the gear.
 
 ### Uninstall
 

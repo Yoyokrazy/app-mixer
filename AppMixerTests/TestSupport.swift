@@ -1,5 +1,6 @@
 import AppKit
 import AudioToolbox
+import ServiceManagement
 import Synchronization
 import Testing
 
@@ -156,6 +157,34 @@ final class FakeTCC {
             request: { completion in
                 self.requestCount += 1
                 self.completion = completion
+            }
+        )
+    }
+}
+
+/// Fake ServiceManagement: a settable status, and register/unregister calls that fail when the test says so.
+@MainActor
+final class FakeLoginService {
+    var status: SMAppService.Status = .notRegistered
+    /// What a successful `register` leaves behind; macOS can hold a new login item for approval.
+    var statusAfterRegister: SMAppService.Status = .enabled
+    /// Thrown by the next calls, which then change nothing.
+    var error: (any Error)?
+    /// "register" and "unregister", in order.
+    private(set) var calls: [String] = []
+
+    var service: LoginItem.Service {
+        LoginItem.Service(
+            status: { self.status },
+            register: {
+                self.calls.append("register")
+                if let error = self.error { throw error }
+                self.status = self.statusAfterRegister
+            },
+            unregister: {
+                self.calls.append("unregister")
+                if let error = self.error { throw error }
+                self.status = .notRegistered
             }
         )
     }

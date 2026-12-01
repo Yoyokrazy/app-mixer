@@ -181,30 +181,30 @@ extension View {
 // MARK: - Previews
 
 #Preview("Mixed, compact") {
-    MixerView(mixer: MixerFixture.mixed.makeMixer()).fixtureRowStyle(.compact)
+    MixerView(mixer: MixerFixture.mixed.makeMixer(), loginItem: .fixture()).fixtureRowStyle(.compact)
 }
 
 #Preview("Mixed, standard") {
-    MixerView(mixer: MixerFixture.mixed.makeMixer()).fixtureRowStyle(.standard)
+    MixerView(mixer: MixerFixture.mixed.makeMixer(), loginItem: .fixture()).fixtureRowStyle(.standard)
 }
 
 #Preview("Unchanged") {
-    MixerView(mixer: MixerFixture.unchanged.makeMixer()).fixtureRowStyle(.compact)
+    MixerView(mixer: MixerFixture.unchanged.makeMixer(), loginItem: .fixture()).fixtureRowStyle(.compact)
 }
 
 #Preview("Empty") {
-    MixerView(mixer: MixerFixture.empty.makeMixer()).fixtureRowStyle(.compact)
+    MixerView(mixer: MixerFixture.empty.makeMixer(), loginItem: .fixture()).fixtureRowStyle(.compact)
 }
 
 #Preview("Permission denied") {
-    MixerView(mixer: MixerFixture.permissionDenied.makeMixer()).fixtureRowStyle(.standard)
+    MixerView(mixer: MixerFixture.permissionDenied.makeMixer(), loginItem: .fixture()).fixtureRowStyle(.standard)
 }
 
 #Preview("Error") {
-    MixerView(mixer: MixerFixture.error.makeMixer()).fixtureRowStyle(.compact)
+    MixerView(mixer: MixerFixture.error.makeMixer(), loginItem: .fixture()).fixtureRowStyle(.compact)
 }
 
 #Preview("Settings") {
-    SettingsView().fixtureRowStyle(.compact)
+    SettingsView(loginItem: .fixture()).fixtureRowStyle(.compact)
 }
 #endif
