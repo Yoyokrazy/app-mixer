@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MixerView: View {
     let mixer: Mixer
+    let loginItem: LoginItem
     @AppStorage(RowStyle.storageKey) private var rowStyle: RowStyle = .compact
     @State private var showingSettings = false
 
@@ -27,7 +28,7 @@ struct MixerView: View {
                 .help("Settings")
                 .accessibilityLabel("Settings")
                 .popover(isPresented: $showingSettings, arrowEdge: .bottom) {
-                    SettingsView()
+                    SettingsView(loginItem: loginItem)
                 }
             }
 

@@ -1,3 +1,4 @@
+import ServiceManagement
 import SwiftUI
 import Testing
 
@@ -35,7 +36,17 @@ struct MixerViewSnapshotTests {
 
     @Test(arguments: RowStyle.allCases, SnapshotAppearance.allCases)
     func settings(style: RowStyle, appearance: SnapshotAppearance) {
-        assertSnapshot(of: SettingsView().fixtureRowStyle(style), named: "settings-\(style.rawValue)", appearance: appearance)
+        assertSnapshot(of: SettingsView(loginItem: .fixture()).fixtureRowStyle(style), named: "settings-\(style.rawValue)", appearance: appearance)
+    }
+
+    /// Launch at login is on but macOS is holding it: the note and the button to System Settings show.
+    @Test(arguments: SnapshotAppearance.allCases)
+    func settingsLoginItemNeedsApproval(appearance: SnapshotAppearance) {
+        assertSnapshot(
+            of: SettingsView(loginItem: .fixture(.requiresApproval)).fixtureRowStyle(.compact),
+            named: "settings-loginItemApproval",
+            appearance: appearance
+        )
     }
 
     private func snapshot(
@@ -45,7 +56,7 @@ struct MixerViewSnapshotTests {
         sourceLocation: SourceLocation = #_sourceLocation
     ) {
         assertSnapshot(
-            of: MixerView(mixer: fixture.makeMixer()).fixtureRowStyle(style),
+            of: MixerView(mixer: fixture.makeMixer(), loginItem: .fixture()).fixtureRowStyle(style),
             named: "\(fixture.rawValue)-\(style.rawValue)",
             appearance: appearance,
             sourceLocation: sourceLocation

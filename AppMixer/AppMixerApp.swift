@@ -6,7 +6,7 @@ struct AppMixerApp: App {
 
     var body: some Scene {
         MenuBarExtra("App Mixer", systemImage: "slider.vertical.3") {
-            MixerView(mixer: appDelegate.mixer)
+            MixerView(mixer: appDelegate.mixer, loginItem: appDelegate.loginItem)
         }
         .menuBarExtraStyle(.window)
     }
@@ -15,6 +15,7 @@ struct AppMixerApp: App {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let mixer = Mixer()
+    let loginItem = LoginItem()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         mixer.start()
